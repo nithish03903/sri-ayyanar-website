@@ -1,0 +1,196 @@
+'use client'
+
+import { useState, useMemo } from 'react'
+import { Search, Filter, ShoppingCart, Info, CheckCircle2, AlertCircle } from 'lucide-react'
+
+// Define the medicine interface
+interface Medicine {
+    id: string
+    name: string
+    category: string
+    subcategory: string
+    type: 'Tablet' | 'Syrup' | 'Capsule' | 'Injection' | 'Cream' | 'Device'
+    dosage: string
+    price: number
+    inStock: boolean
+    description: string
+}
+
+// Comprehensive Medicine Dataset
+const medicineData: Medicine[] = [
+    // OTC Medicines
+    { id: '1', name: 'Paracetamol', category: 'OTC Medicines', subcategory: 'Pain Relief', type: 'Tablet', dosage: '500mg', price: 20, inStock: true, description: 'Used for fever and mild to moderate pain relief.' },
+    { id: '2', name: 'Dolo 650', category: 'OTC Medicines', subcategory: 'Fever', type: 'Tablet', dosage: '650mg', price: 30, inStock: true, description: 'Effective for high fever and body aches.' },
+    { id: '3', name: 'Benadryl', category: 'OTC Medicines', subcategory: 'Cold & Cough', type: 'Syrup', dosage: '100ml', price: 120, inStock: true, description: 'Cough suppressant and allergy relief.' },
+    { id: '4', name: 'Digene', category: 'OTC Medicines', subcategory: 'Digestive Health', type: 'Tablet', dosage: '10mg', price: 15, inStock: true, description: 'Antacid for acidity and gas relief.' },
+    { id: '5', name: 'Volini Gel', category: 'OTC Medicines', subcategory: 'Pain Relief', type: 'Cream', dosage: '30g', price: 95, inStock: true, description: 'Pain relief gel for muscle and joint pain.' },
+
+    // Prescription Drugs
+    { id: '6', name: 'Amoxicillin', category: 'Prescription Drugs', subcategory: 'Antibiotics', type: 'Capsule', dosage: '500mg', price: 150, inStock: true, description: 'Antibiotic used to treat various bacterial infections.' },
+    { id: '7', name: 'Metformin', category: 'Prescription Drugs', subcategory: 'Diabetic Medicines', type: 'Tablet', dosage: '500mg', price: 80, inStock: true, description: 'First-line medication for type 2 diabetes.' },
+    { id: '8', name: 'Atorvastatin', category: 'Prescription Drugs', subcategory: 'Cardiac Care', type: 'Tablet', dosage: '10mg', price: 210, inStock: true, description: 'Used to lower cholesterol and prevent heart disease.' },
+    { id: '9', name: 'Amlodipine', category: 'Prescription Drugs', subcategory: 'Cardiac Care', type: 'Tablet', dosage: '5mg', price: 45, inStock: true, description: 'Medication for high blood pressure.' },
+    { id: '10', name: 'Azithromycin', category: 'Prescription Drugs', subcategory: 'Antibiotics', type: 'Tablet', dosage: '500mg', price: 110, inStock: true, description: 'Antibiotice for respiratory and skin infections.' },
+
+    // Wellness & Supplements
+    { id: '11', name: 'Zincovit', category: 'Wellness & Supplements', subcategory: 'Multivitamins', type: 'Tablet', dosage: 'Strip of 15', price: 105, inStock: true, description: 'Multivitamin and multimineral supplement.' },
+    { id: '12', name: 'Revital H', category: 'Wellness & Supplements', subcategory: 'Immunity Boosters', type: 'Capsule', dosage: '30 Caps', price: 310, inStock: true, description: 'Daily health supplement for energy and focus.' },
+    { id: '13', name: 'Shelcal 500', category: 'Wellness & Supplements', subcategory: 'Calcium', type: 'Tablet', dosage: '500mg', price: 90, inStock: true, description: 'Calcium and Vitamin D3 supplement for bone health.' },
+
+    // Baby & Mother Care
+    { id: '14', name: 'Pampers Baby Wipes', category: 'Baby & Mother Care', subcategory: 'Hygiene', type: 'Device', dosage: 'Pack of 72', price: 185, inStock: true, description: 'Gentle wipes for baby skin.' },
+    { id: '15', name: 'Mamaearth Baby Lotion', category: 'Baby & Mother Care', subcategory: 'Skincare', type: 'Cream', dosage: '200ml', price: 299, inStock: true, description: 'Deeply nourishing lotion for babies.' },
+
+    // Healthcare Devices
+    { id: '16', name: 'Omron BP Monitor', category: 'Healthcare Devices', subcategory: 'BP Monitors', type: 'Device', dosage: 'Digital', price: 2450, inStock: true, description: 'Highly accurate automatic blood pressure monitor.' },
+    { id: '17', name: 'Dr. Morepen Glucometer', category: 'Healthcare Devices', subcategory: 'Glucometers', type: 'Device', dosage: 'Starter Kit', price: 850, inStock: true, description: 'Blood glucose monitoring system.' },
+    { id: '18', name: 'Digital Thermometer', category: 'Healthcare Devices', subcategory: 'Thermometers', type: 'Device', dosage: 'C/F', price: 150, inStock: true, description: 'Fast and accurate body temperature reading.' },
+]
+
+interface MedicineListProps {
+    initialCategory?: string
+}
+
+export default function MedicineList({ initialCategory }: MedicineListProps) {
+    const [searchTerm, setSearchTerm] = useState('')
+    const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'All')
+
+    const categories = ['All', 'OTC Medicines', 'Prescription Drugs', 'Wellness & Supplements', 'Baby & Mother Care', 'Healthcare Devices', 'Personal Care']
+
+    const filteredMedicines = useMemo(() => {
+        return medicineData.filter(med => {
+            const matchesSearch = med.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                med.subcategory.toLowerCase().includes(searchTerm.toLowerCase())
+            const matchesCategory = selectedCategory === 'All' || med.category === selectedCategory
+            return matchesSearch && matchesCategory
+        })
+    }, [searchTerm, selectedCategory])
+
+    const scrollToOrder = () => {
+        const element = document.getElementById('quick-order')
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' })
+        }
+    }
+
+    return (
+        <div className="w-full">
+            {/* Search and Filter Bar */}
+            <div className="bg-white rounded-3xl shadow-soft border border-gray-100 p-6 mb-8">
+                <div className="grid md:grid-cols-2 gap-6">
+                    {/* Search Input */}
+                    <div className="relative">
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" />
+                        <input
+                            type="text"
+                            placeholder="Search by medicine name or usage..."
+                            className="w-full pl-12 pr-4 py-3 rounded-2xl bg-surface border-transparent focus:bg-white focus:border-primary-500 transition-all outline-none text-secondary-500"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Category Filter */}
+                    <div className="relative">
+                        <Filter className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted" />
+                        <select
+                            className="w-full pl-12 pr-10 py-3 rounded-2xl bg-surface border-transparent focus:bg-white focus:border-primary-500 transition-all outline-none text-secondary-500 appearance-none"
+                            value={selectedCategory}
+                            onChange={(e) => setSelectedCategory(e.target.value)}
+                        >
+                            {categories.map(cat => (
+                                <option key={cat} value={cat}>{cat}</option>
+                            ))}
+                        </select>
+                        <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-muted">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Medicine Table */}
+            <div className="bg-white rounded-3xl shadow-soft border border-gray-100 overflow-hidden">
+                <div className="overflow-x-auto">
+                    <table className="w-full text-left">
+                        <thead>
+                            <tr className="bg-surface text-secondary-500 font-heading border-b border-gray-100">
+                                <th className="px-6 py-4 font-semibold">Medicine Name</th>
+                                <th className="px-6 py-4 font-semibold">Category</th>
+                                <th className="px-6 py-4 font-semibold">Type</th>
+                                <th className="px-6 py-4 font-semibold">Dosage/Size</th>
+                                <th className="px-6 py-4 font-semibold">Price</th>
+                                <th className="px-6 py-4 font-semibold">Status</th>
+                                <th className="px-6 py-4 font-semibold text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-gray-100">
+                            {filteredMedicines.length > 0 ? (
+                                filteredMedicines.map((med) => (
+                                    <tr key={med.id} className="hover:bg-primary-50/30 transition-colors group">
+                                        <td className="px-6 py-4">
+                                            <div className="flex flex-col">
+                                                <span className="font-semibold text-secondary-500">{med.name}</span>
+                                                <span className="text-xs text-muted">{med.subcategory}</span>
+                                            </div>
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            <span className="text-sm text-secondary-500">{med.category}</span>
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            <span className="text-sm text-muted">{med.type}</span>
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            <span className="text-sm text-muted">{med.dosage}</span>
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            <span className="font-bold text-primary-600">₹{med.price}</span>
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            {med.inStock ? (
+                                                <div className="flex items-center gap-1.5 text-xs font-medium text-green-600">
+                                                    <CheckCircle2 className="w-4 h-4" />
+                                                    In Stock
+                                                </div>
+                                            ) : (
+                                                <div className="flex items-center gap-1.5 text-xs font-medium text-red-500">
+                                                    <AlertCircle className="w-4 h-4" />
+                                                    Out of Stock
+                                                </div>
+                                            )}
+                                        </td>
+                                        <td className="px-6 py-4 text-center">
+                                            <button
+                                                onClick={scrollToOrder}
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600 transition-all shadow-sm hover:shadow-glow"
+                                            >
+                                                <ShoppingCart className="w-4 h-4" />
+                                                Order
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td colSpan={7} className="px-6 py-12 text-center text-muted">
+                                        <div className="flex flex-col items-center gap-3">
+                                            <AlertCircle className="w-12 h-12 text-gray-300" />
+                                            <p className="text-lg">No medicines found matching your search.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            {/* Pagination / Load More (Optional) */}
+            <div className="mt-8 text-center text-muted text-sm italic">
+                * Prices are subject to change. Please contact us for the latest availability.
+            </div>
+        </div>
+    )
+}
