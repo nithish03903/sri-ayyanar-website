@@ -29,9 +29,9 @@ export default function Hero() {
     return (
         <section className="relative min-h-screen flex items-center pt-20 pb-10 md:pt-24 lg:pt-28 overflow-hidden">
             {/* Background decorations */}
-            <div className="absolute inset-0 -z-10">
-                <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-gradient-to-br from-primary-100 to-primary-50 rounded-full blur-3xl opacity-60 translate-x-1/3" />
-                <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-primary-50 to-transparent rounded-full blur-3xl opacity-40 -translate-x-1/2" />
+            <div className="absolute inset-0 -z-10 transition-colors duration-300">
+                <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-gradient-to-br from-primary-100 to-primary-50 dark:from-primary-900/20 dark:to-transparent rounded-full blur-3xl opacity-60 translate-x-1/3" />
+                <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-primary-50 to-transparent dark:from-slate-900/50 dark:to-transparent rounded-full blur-3xl opacity-40 -translate-x-1/2" />
             </div>
 
             <div className="container-custom">
@@ -39,31 +39,31 @@ export default function Hero() {
                     {/* Left Content */}
                     <div className="order-2 lg:order-1">
                         <div className="animate-on-scroll" style={{ transitionDelay: '0.1s' }}>
-                            <span className="badge-primary mb-4">
+                            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500 text-white font-bold text-sm mb-4 shadow-lg shadow-primary-500/30">
                                 Your Health, Our Priority
                             </span>
                         </div>
 
                         <div className="max-w-3xl">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 text-primary-600 font-medium text-sm mb-6">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 font-medium text-sm mb-6 transition-colors">
                                 <span className="relative flex h-2 w-2">
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
                                     <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
                                 </span>
                                 Trusted Medical Store Since 2015
                             </div>
-                            <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-secondary-500 leading-tight mb-6">
+                            <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-secondary-500 dark:text-white leading-tight mb-6 transition-colors">
                                 Your Trusted <span className="text-primary-500">Medical Store</span> Partner For Life
                             </h1>
-                            <p className="text-lg md:text-xl text-muted mb-10 leading-relaxed max-w-2xl">
+                            <p className="text-lg md:text-xl text-muted dark:text-gray-400 mb-10 leading-relaxed max-w-2xl transition-colors">
                                 Providing authentic medicines, healthcare essentials, and professional pharmaceutical care right at your doorstep.
                             </p>
                             <div className="flex flex-col sm:flex-row items-center gap-4">
                                 <Link href="/order" className="btn-primary w-full sm:w-auto text-lg py-4 px-8">
                                     Order Medicines
                                 </Link>
-                                <a href="tel:+918610066503" className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-white text-secondary-500 font-semibold shadow-soft hover:shadow-medium transition-all group border border-gray-100">
-                                    <div className="w-10 h-10 rounded-xl bg-primary-50 flex items-center justify-center group-hover:bg-primary-500 transition-colors">
+                                <a href="tel:+918610066503" className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-white dark:bg-slate-900 dark:text-white font-semibold shadow-soft dark:shadow-none hover:shadow-medium transition-all group border border-gray-100 dark:border-slate-800">
+                                    <div className="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center group-hover:bg-primary-500 transition-colors">
                                         <Phone className="w-5 h-5 text-primary-500 group-hover:text-white" />
                                     </div>
                                     +91 86100 66503
@@ -72,15 +72,15 @@ export default function Hero() {
 
                             {/* Quick info */}
                             <div className="animate-on-scroll flex flex-wrap gap-6 mt-8" style={{ transitionDelay: '0.5s' }}>
-                                <div className="flex items-center gap-2 text-secondary-500">
+                                <div className="flex items-center gap-2 text-secondary-500 dark:text-gray-300">
                                     <CheckCircle className="w-5 h-5 text-primary-500" />
                                     <span className="text-body-sm font-medium">24/7 Support</span>
                                 </div>
-                                <div className="flex items-center gap-2 text-secondary-500">
+                                <div className="flex items-center gap-2 text-secondary-500 dark:text-gray-300">
                                     <CheckCircle className="w-5 h-5 text-primary-500" />
                                     <span className="text-body-sm font-medium">Expert Pharmacists</span>
                                 </div>
-                                <div className="flex items-center gap-2 text-secondary-500">
+                                <div className="flex items-center gap-2 text-secondary-500 dark:text-gray-300">
                                     <CheckCircle className="w-5 h-5 text-primary-500" />
                                     <span className="text-body-sm font-medium">Quality Medicines</span>
                                 </div>
@@ -104,19 +104,18 @@ export default function Hero() {
                                 <div className="absolute inset-4 md:inset-8 bg-gradient-to-br from-primary-400 to-primary-600 rounded-[2rem] md:rounded-[3rem] rotate-3" />
 
                                 {/* Pharmacist image */}
-                                <div className="relative z-10 h-full">
+                                <div className="relative z-10 h-full w-full flex items-center justify-center">
                                     <Image
-                                        src="https://images.unsplash.com/photo-1576602976047-174e57a47881?q=80&w=1000&auto=format&fit=crop"
-                                        alt="Professional pharmacist ready to assist you"
+                                        src="/hero-medical-new.png"
+                                        alt="Modern Medical Store Animation"
                                         fill
-                                        className="object-cover object-top rounded-[2rem] md:rounded-[3rem]"
+                                        className="object-contain rounded-[2rem] md:rounded-[3rem]"
                                         priority
-                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
                                     />
                                 </div>
 
                                 {/* Floating stat card */}
-                                <div className="absolute -right-4 top-1/4 md:right-0 z-20 bg-white rounded-2xl shadow-strong p-4 md:p-5 animate-float">
+                                <div className="absolute -right-4 top-1/4 md:right-0 z-20 bg-white dark:bg-slate-900 rounded-2xl shadow-strong dark:shadow-none dark:border dark:border-slate-800 p-4 md:p-5 animate-float transition-colors">
                                     <div className="flex items-center gap-3">
                                         <div className="relative w-16 h-16 md:w-20 md:h-20">
                                             <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
@@ -125,8 +124,9 @@ export default function Hero() {
                                                     cy="50"
                                                     r="40"
                                                     fill="none"
-                                                    stroke="#e2e8f0"
+                                                    stroke="currentColor"
                                                     strokeWidth="8"
+                                                    className="text-gray-200 dark:text-slate-800"
                                                 />
                                                 <circle
                                                     cx="50"
@@ -152,8 +152,8 @@ export default function Hero() {
                                             </div>
                                         </div>
                                         <div>
-                                            <p className="text-sm md:text-base font-semibold text-secondary-500">Fast Home</p>
-                                            <p className="text-xs md:text-sm text-muted">Delivery Rate</p>
+                                            <p className="text-sm md:text-base font-semibold text-secondary-500 dark:text-white">Fast Home</p>
+                                            <p className="text-xs md:text-sm text-muted dark:text-gray-400">Delivery Rate</p>
                                         </div>
                                     </div>
                                 </div>

@@ -97,7 +97,7 @@ export default function Services() {
     }, [])
 
     return (
-        <section ref={sectionRef} className="section" id="services">
+        <section ref={sectionRef} className="section dark:bg-slate-900 transition-colors duration-300" id="services">
             <div className="container-custom">
                 {/* Section header */}
                 <div className={`text-center max-w-2xl mx-auto mb-12 md:mb-16 transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
@@ -125,10 +125,10 @@ export default function Services() {
                             <div className="service-icon">
                                 <service.icon className="w-8 h-8" />
                             </div>
-                            <h3 className="text-title font-heading font-semibold text-secondary-500 mb-2">
+                            <h3 className="text-title font-heading font-semibold text-secondary-500 dark:text-white mb-2 transition-colors">
                                 {service.title}
                             </h3>
-                            <p className="text-body-sm text-muted mb-4 line-clamp-3">
+                            <p className="text-body-sm text-muted dark:text-gray-400 mb-4 line-clamp-3 transition-colors">
                                 {service.description}
                             </p>
                             <div className="flex items-center justify-center gap-2 text-primary-500 font-medium">

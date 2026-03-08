@@ -45,14 +45,14 @@ export default function AboutPage() {
     return (
         <>
             {/* Hero Section */}
-            <section className="pt-28 pb-16 md:pt-32 md:pb-20 bg-surface">
+            <section className="pt-28 pb-16 md:pt-32 md:pb-20 bg-surface dark:bg-slate-950 transition-colors duration-300">
                 <div className="container-custom">
                     <div className="max-w-3xl">
                         <span className="badge-primary mb-4">About Us</span>
-                        <h1 className="text-4xl md:text-6xl font-heading font-bold text-secondary-500 mb-6">
+                        <h1 className="text-4xl md:text-6xl font-heading font-bold text-secondary-500 dark:text-white mb-6 transition-colors">
                             Your Trusted <span className="text-primary-500">Medical Store Partner</span> Since 2015
                         </h1>
-                        <p className="text-lg text-muted mb-8">
+                        <p className="text-lg text-muted dark:text-gray-400 mb-8 transition-colors">
                             For over a decade, Sri Ayyanar Medical Store has been a cornerstone of healthcare in Coimbatore. We are dedicated to providing authentic medicines, quality healthcare products, and expert pharmaceutical guidance to our community.
                         </p>
                         <div className="flex flex-wrap gap-4">
@@ -88,7 +88,7 @@ export default function AboutPage() {
                         </div>
                         <div>
                             <span className="badge-primary mb-4">Our Story</span>
-                            <h2 className="text-3xl md:text-4xl font-heading font-bold text-secondary-500 mb-6">
+                            <h2 className="text-3xl md:text-4xl font-heading font-bold text-secondary-500 dark:text-white mb-6 transition-colors">
                                 A Legacy of Excellence in Pharmaceutical Care
                             </h2>
                             <p className="text-body text-muted mb-4">
@@ -101,7 +101,7 @@ export default function AboutPage() {
                                 {['100% Genuine Medicines', 'Expert Pharmacists', 'Temperature Controlled', 'Fast Home Delivery'].map((item) => (
                                     <div key={item} className="flex items-center gap-2">
                                         <CheckCircle className="w-5 h-5 text-primary-500" />
-                                        <span className="text-secondary-500 font-medium">{item}</span>
+                                        <span className="text-secondary-500 dark:text-gray-300 font-medium transition-colors">{item}</span>
                                     </div>
                                 ))}
                             </div>
@@ -124,11 +124,11 @@ export default function AboutPage() {
                     </div>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {values.map((value) => (
-                            <div key={value.title} className="p-8 rounded-3xl bg-white border border-gray-100 shadow-soft hover:shadow-medium transition-all text-center">
-                                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary-50 text-primary-500 flex items-center justify-center">
+                            <div key={value.title} className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-soft dark:shadow-none hover:shadow-medium transition-all text-center">
+                                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-primary-50 dark:bg-primary-900/30 text-primary-500 flex items-center justify-center transition-colors">
                                     <value.icon className="w-8 h-8" />
                                 </div>
-                                <h3 className="text-xl font-heading font-semibold text-secondary-500 mb-2">
+                                <h3 className="text-xl font-heading font-semibold text-secondary-500 dark:text-white mb-2 transition-colors">
                                     {value.title}
                                 </h3>
                                 <p className="text-sm text-muted">{value.description}</p>
@@ -143,7 +143,7 @@ export default function AboutPage() {
                 <div className="container-custom">
                     <div className="text-center max-w-2xl mx-auto mb-12">
                         <span className="badge-primary mb-4">Our Journey</span>
-                        <h2 className="text-3xl md:text-4xl font-heading font-bold text-secondary-500">
+                        <h2 className="text-3xl md:text-4xl font-heading font-bold text-secondary-500 dark:text-white transition-colors">
                             Milestones in Our <span className="text-primary-500">Growth</span>
                         </h2>
                     </div>
@@ -159,7 +159,7 @@ export default function AboutPage() {
                                     )}
                                 </div>
                                 <div className="pb-8">
-                                    <h3 className="text-xl font-heading font-semibold text-secondary-500 mb-1">
+                                    <h3 className="text-xl font-heading font-semibold text-secondary-500 dark:text-white mb-1 transition-colors">
                                         {milestone.title}
                                     </h3>
                                     <p className="text-sm text-muted">{milestone.description}</p>

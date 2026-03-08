@@ -38,31 +38,29 @@ export default function About() {
     }, [])
 
     return (
-        <section ref={sectionRef} className="section bg-surface overflow-hidden" id="about">
+        <section ref={sectionRef} className="section bg-surface dark:bg-slate-950 transition-colors duration-300 overflow-hidden" id="about">
             <div className="container-custom">
                 <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                     {/* Left - Image */}
                     <div className={`relative transition-all duration-700 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'}`}>
                         <div className="relative">
                             {/* Main image */}
-                            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-strong">
+                            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-strong dark:shadow-none bg-white dark:bg-slate-800 dark:border dark:border-slate-700 p-4 transition-colors">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1576602976047-174e57a47881?q=80&w=1000&auto=format&fit=crop"
-                                    alt="Professional medical store interior at Sri Ayyanar Medical Store"
+                                    src="/about-main-v2.png"
+                                    alt="Professional medical care animation"
                                     fill
-                                    className="object-cover"
-                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                    className="object-contain p-4"
                                 />
                             </div>
 
                             {/* Floating accent image */}
-                            <div className="absolute -bottom-6 -right-6 md:-bottom-8 md:-right-8 w-32 h-32 md:w-48 md:h-48 rounded-2xl overflow-hidden shadow-strong border-4 border-white z-10">
+                            <div className="absolute -bottom-6 -right-6 md:-bottom-8 md:-right-8 w-32 h-32 md:w-48 md:h-48 rounded-2xl overflow-hidden shadow-strong dark:shadow-none border-4 border-white dark:border-slate-800 z-10 bg-white dark:bg-slate-800 p-2 transition-colors relative">
                                 <Image
-                                    src="https://images.unsplash.com/photo-1587854692152-cbe660dbbb88?q=80&w=400&auto=format&fit=crop"
-                                    alt="Pharmacist checking medicines"
+                                    src="/about-accent-v2.png"
+                                    alt="Medical supplies animation"
                                     fill
-                                    className="object-cover"
-                                    sizes="200px"
+                                    className="object-contain p-2"
                                 />
                             </div>
 
@@ -71,13 +69,13 @@ export default function About() {
                         </div>
 
                         {/* Video call support badge */}
-                        <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white rounded-xl shadow-medium p-3 md:p-4 flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center">
+                        <div className="absolute top-4 left-4 md:top-6 md:left-6 bg-white dark:bg-slate-800 rounded-xl shadow-medium dark:shadow-none dark:border dark:border-slate-700 p-3 md:p-4 flex items-center gap-3 transition-colors">
+                            <div className="w-12 h-12 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center">
                                 <span className="text-xl">🎥</span>
                             </div>
                             <div className="hidden sm:block">
-                                <p className="font-semibold text-secondary-500 text-sm">Pharmacist Consultation</p>
-                                <p className="text-xs text-muted">Available via WhatsApp</p>
+                                <p className="font-semibold text-secondary-500 dark:text-white text-sm transition-colors">Pharmacist Consultation</p>
+                                <p className="text-xs text-muted dark:text-gray-400 transition-colors">Available via WhatsApp</p>
                             </div>
                         </div>
                     </div>
@@ -104,7 +102,7 @@ export default function About() {
                                     style={{ transitionDelay: `${index * 100}ms` }}
                                 >
                                     <CheckCircle className="w-5 h-5 text-primary-500 flex-shrink-0" />
-                                    <span className="text-body-sm md:text-body text-secondary-500">{feature}</span>
+                                    <span className="text-body-sm md:text-body text-secondary-500 dark:text-gray-300 transition-colors">{feature}</span>
                                 </div>
                             ))}
                         </div>
@@ -115,7 +113,7 @@ export default function About() {
                                 About Us
                                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </Link>
-                            <a href="tel:+918610066503" className="btn-outline group">
+                            <a href="tel:+918610066503" className="btn-outline dark:border-primary-400 dark:text-primary-400 dark:hover:bg-primary-500 dark:hover:text-white group">
                                 <Phone className="w-5 h-5" />
                                 +91 86100 66503
                             </a>

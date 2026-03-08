@@ -1,11 +1,22 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
-    output: 'export',
-    trailingSlash: true,
     images: {
-        unoptimized: true
-    }
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'images.unsplash.com',
+            },
+            {
+                protocol: 'https',
+                hostname: 'api.qrserver.com',
+            },
+            {
+                protocol: 'https',
+                hostname: 'avatar.iran.liara.run',
+            }
+        ],
+    },
 }
 
 module.exports = nextConfig

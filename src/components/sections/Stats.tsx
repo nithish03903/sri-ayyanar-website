@@ -21,6 +21,12 @@ const stats = [
         label: 'Years of Trust',
         prefix: '',
     },
+    {
+        value: 94,
+        suffix: '%',
+        label: 'Fast Home Delivery',
+        prefix: '',
+    },
 ]
 
 function useCountUp(end: number, duration: number = 2000, start: boolean = false) {
@@ -102,10 +108,10 @@ export default function Stats() {
     return (
         <section
             ref={sectionRef}
-            className="py-12 md:py-16 bg-gradient-to-r from-secondary-500 via-secondary-600 to-secondary-500 relative overflow-hidden"
+            className="py-12 md:py-16 bg-gradient-to-r from-secondary-500 via-secondary-600 to-secondary-500 dark:from-slate-900 dark:via-slate-950 dark:to-slate-900 relative overflow-hidden transition-colors duration-500"
         >
             {/* Decorative elements */}
-            <div className="absolute inset-0 opacity-10">
+            <div className="absolute inset-0 opacity-10 dark:opacity-20">
                 <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary-500 rounded-full blur-3xl" />
                 <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary-400 rounded-full blur-3xl" />
             </div>

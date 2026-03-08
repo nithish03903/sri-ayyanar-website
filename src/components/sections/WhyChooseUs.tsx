@@ -38,8 +38,8 @@ const features = [
     },
     {
         icon: Award,
-        title: 'Trusted for 18+ Years',
-        description: 'Serving the community with dedication and trust since 2006.',
+        title: 'Trusted for 11+ Years',
+        description: 'Serving the community with dedication and trust since 2015.',
     },
 ]
 
@@ -67,24 +67,24 @@ export default function WhyChooseUs() {
     }, [])
 
     return (
-        <section ref={sectionRef} className="section" id="why-choose-us">
+        <section ref={sectionRef} className="section bg-white dark:bg-slate-900 transition-colors duration-300" id="why-choose-us">
             <div className="container-custom">
                 <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                     {/* Left - Title */}
                     <div className={`transition-all duration-700 ${isVisible ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'}`}>
                         <span className="badge-primary mb-4">Why Choose Us</span>
-                        <h2 className="text-headline-sm md:text-headline lg:text-headline-lg font-heading font-bold text-secondary-500 mb-6">
+                        <h2 className="text-headline-sm md:text-headline lg:text-headline-lg font-heading font-bold text-secondary-500 dark:text-white mb-6 transition-colors">
                             Why Choose Sri Ayyanar For Your{' '}
                             <span className="text-primary-500">Medical Store Needs?</span>
                         </h2>
-                        <p className="section-subheading !text-white opacity-90 max-w-none">
-                            At Sri Ayyanar Medical Store, we combine quality, expertise, and speed to deliver healthcare essentials that you can trust. Serving Coimbatore since 1995 with unwavering dedication.
+                        <p className="section-subheading dark:text-gray-300 opacity-90 max-w-none transition-colors">
+                            At Sri Ayyanar Medical Store, we combine quality, expertise, and speed to deliver healthcare essentials that you can trust. Serving Coimbatore since 2015 with unwavering dedication.
                         </p>
 
                         {/* Experience badge */}
                         <div className="inline-flex items-center gap-4 bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl p-4 md:p-5 text-white">
                             <div className="text-center">
-                                <span className="block text-3xl md:text-4xl font-bold">18+</span>
+                                <span className="block text-3xl md:text-4xl font-bold">11+</span>
                                 <span className="text-sm opacity-90">Years</span>
                             </div>
                             <div className="w-px h-12 bg-white/30" />
@@ -100,16 +100,16 @@ export default function WhyChooseUs() {
                         {features.map((feature, index) => (
                             <div
                                 key={feature.title}
-                                className="group p-5 md:p-6 rounded-2xl bg-surface hover:bg-white hover:shadow-medium transition-all duration-300"
+                                className="group p-5 md:p-6 rounded-2xl bg-surface dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 hover:shadow-medium transition-all duration-300"
                                 style={{ transitionDelay: `${index * 100}ms` }}
                             >
                                 <div className="w-12 h-12 rounded-xl bg-primary-100 text-primary-500 flex items-center justify-center mb-4 group-hover:bg-primary-500 group-hover:text-white transition-colors">
                                     <feature.icon className="w-6 h-6" />
                                 </div>
-                                <h3 className="text-title font-heading font-semibold text-secondary-500 mb-2">
+                                <h3 className="text-title font-heading font-semibold text-secondary-500 dark:text-white mb-2 transition-colors">
                                     {feature.title}
                                 </h3>
-                                <p className="text-body-sm text-muted">
+                                <p className="text-body-sm text-muted dark:text-gray-400 transition-colors">
                                     {feature.description}
                                 </p>
                             </div>

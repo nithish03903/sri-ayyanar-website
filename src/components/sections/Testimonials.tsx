@@ -9,7 +9,7 @@ const testimonials = [
         id: 1,
         name: 'Anitha Krishnan',
         role: 'Customer',
-        image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop',
+        image: '/avatar-1.png',
         rating: 5,
         text: 'Amazing service and care! The staff at Sri Ayyanar Medical Store went above and beyond to help me with my medication needs. Highly recommend!',
     },
@@ -17,7 +17,7 @@ const testimonials = [
         id: 2,
         name: 'Suresh Rajan',
         role: 'Regular Customer',
-        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop',
+        image: '/avatar-2.png',
         rating: 5,
         text: 'I have been a customer for over 5 years. The quality of medicines and the expertise of the pharmacists is exceptional. Their home delivery is always on time.',
     },
@@ -25,7 +25,7 @@ const testimonials = [
         id: 3,
         name: 'Lakshmi Devi',
         role: 'Customer',
-        image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop',
+        image: 'https://avatar.iran.liara.run/public/65',
         rating: 5,
         text: 'The pharmacists here are very knowledgeable and caring. They take time to explain everything clearly. The medicine delivery service is also excellent.',
     },
@@ -33,7 +33,7 @@ const testimonials = [
         id: 4,
         name: 'Mohan Kumar',
         role: 'Regular Customer',
-        image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&auto=format&fit=crop',
+        image: 'https://avatar.iran.liara.run/public/43',
         rating: 5,
         text: 'Best medical store in the area! They have all the medicines I need and the staff is always helpful. The 24/7 availability is a lifesaver.',
     },
@@ -91,7 +91,7 @@ export default function Testimonials() {
     }
 
     return (
-        <section ref={sectionRef} className="section bg-surface" id="testimonials">
+        <section ref={sectionRef} className="section bg-surface dark:bg-slate-950 transition-colors duration-300" id="testimonials">
             <div className="container-custom">
                 {/* Section header */}
                 <div className={`flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
@@ -108,7 +108,7 @@ export default function Testimonials() {
                         <button
                             onClick={handlePrev}
                             disabled={currentIndex === 0}
-                            className="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-secondary-500 hover:border-primary-500 hover:text-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            className="w-12 h-12 rounded-full border-2 border-gray-200 dark:border-slate-800 flex items-center justify-center text-secondary-500 dark:text-gray-300 hover:border-primary-500 hover:text-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                             aria-label="Previous testimonial"
                         >
                             <ChevronLeft className="w-5 h-5" />
@@ -116,7 +116,7 @@ export default function Testimonials() {
                         <button
                             onClick={handleNext}
                             disabled={currentIndex >= maxIndex}
-                            className="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-secondary-500 hover:border-primary-500 hover:text-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            className="w-12 h-12 rounded-full border-2 border-gray-200 dark:border-slate-800 flex items-center justify-center text-secondary-500 dark:text-gray-300 hover:border-primary-500 hover:text-primary-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                             aria-label="Next testimonial"
                         >
                             <ChevronRight className="w-5 h-5" />
@@ -139,9 +139,9 @@ export default function Testimonials() {
                                     }`}
                                 style={{ transitionDelay: `${index * 100}ms` }}
                             >
-                                <div className="bg-white rounded-2xl p-6 md:p-8 shadow-soft h-full">
-                                    <Quote className="w-10 h-10 text-primary-200 mb-4" />
-                                    <p className="text-body text-muted mb-6">
+                                <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 md:p-8 shadow-soft dark:shadow-none dark:border dark:border-slate-800 h-full transition-colors">
+                                    <Quote className="w-10 h-10 text-primary-200 dark:text-primary-900/40 mb-4 transition-colors" />
+                                    <p className="text-body text-muted dark:text-gray-400 mb-6 transition-colors">
                                         &ldquo;{testimonial.text}&rdquo;
                                     </p>
                                     <div className="flex items-center gap-4">
@@ -155,10 +155,10 @@ export default function Testimonials() {
                                             />
                                         </div>
                                         <div className="flex-1">
-                                            <h4 className="font-heading font-semibold text-secondary-500">
+                                            <h4 className="font-heading font-semibold text-secondary-500 dark:text-white transition-colors">
                                                 {testimonial.name}
                                             </h4>
-                                            <p className="text-body-sm text-muted">{testimonial.role}</p>
+                                            <p className="text-body-sm text-muted dark:text-gray-400 transition-colors">{testimonial.role}</p>
                                         </div>
                                         <div className="flex gap-0.5">
                                             {[...Array(testimonial.rating)].map((_, i) => (

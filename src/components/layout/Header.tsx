@@ -2,7 +2,12 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Menu, X, Phone, ChevronDown, Plus } from 'lucide-react'
+import Image from 'next/image'
+import { Menu, X, Phone, ChevronDown, Plus, ShoppingCart, Search, TrendingUp } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useCart } from '@/context/CartContext'
+import ThemeToggle from '@/components/ui/ThemeToggle'
 
 const navLinks = [
     { href: '/', label: 'Home' },
@@ -25,6 +30,34 @@ export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false)
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
     const [openSubmenu, setOpenSubmenu] = useState<string | null>(null)
+    const [searchQuery, setSearchQuery] = useState('')
+    const [isSearchFocused, setIsSearchFocused] = useState(false)
+    const { itemCount } = useCart()
+    const router = useRouter()
+    const searchParams = useSearchParams()
+
+    const trendingSearches = [
+        'Paracetamol', 'Dolo 650', 'Baby Wipes', 'BP Monitor', 'Multivitamins'
+    ]
+
+    useEffect(() => {
+        const query = searchParams.get('search')
+        if (query) setSearchQuery(query)
+    }, [searchParams])
+
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault()
+        if (searchQuery.trim()) {
+            router.push(`/medicines?search=${encodeURIComponent(searchQuery.trim())}`)
+            setIsSearchFocused(false)
+        }
+    }
+
+    const handleTrendingClick = (term: string) => {
+        setSearchQuery(term)
+        router.push(`/medicines?search=${encodeURIComponent(term)}`)
+        setIsSearchFocused(false)
+    }
 
     useEffect(() => {
         const handleScroll = () => {
@@ -49,26 +82,32 @@ export default function Header() {
         <>
             <header
                 className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
-                    ? 'bg-white/95 backdrop-blur-lg shadow-soft py-3'
+                    ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg shadow-soft py-3 border-b border-gray-100 dark:border-slate-800'
                     : 'bg-transparent py-4 md:py-5'
                     }`}
                 role="banner"
             >
                 <div className="container-custom">
-                    <nav className="flex items-center justify-between" role="navigation" aria-label="Main navigation">
+                    <nav className="flex items-center justify-between gap-4" role="navigation" aria-label="Main navigation">
                         {/* Logo */}
                         <Link
                             href="/"
-                            className="flex items-center gap-2 group"
+                            className="flex-shrink-0 flex items-center gap-2 group"
                             aria-label="Sri Ayyanar Medical Store - Home"
                         >
-                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center shadow-lg group-hover:shadow-glow transition-shadow duration-300">
-                                <span className="text-white font-bold text-lg md:text-xl">SA</span>
+                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-white dark:bg-slate-200 flex items-center justify-center shadow-md group-hover:shadow-glow transition-shadow duration-300 overflow-hidden p-1 relative">
+                                <Image 
+                                    src="/logo-medical.png" 
+                                    alt="Sri Ayyanar Logo" 
+                                    width={48} 
+                                    height={48} 
+                                    className="object-contain"
+                                    priority
+                                />
                             </div>
                             <div className="hidden sm:block">
-                                <span className="flex items-center gap-1.5 text-secondary-500 font-heading font-bold text-lg md:text-xl leading-tight">
+                                <span className="flex items-center gap-1.5 text-secondary-500 dark:text-white font-heading font-bold text-lg md:text-xl leading-tight">
                                     Sri Ayyanar
-                                    <Plus className="w-4 h-4 text-red-500 fill-red-500 animate-pulse" />
                                 </span>
                                 <span className="block text-primary-500 text-xs md:text-sm font-medium -mt-0.5">
                                     Medical Store
@@ -76,28 +115,74 @@ export default function Header() {
                             </div>
                         </Link>
 
-                        {/* Desktop Navigation */}
-                        <div className="hidden lg:flex items-center gap-8">
+                        {/* Desktop Search Bar */}
+                        <div className="hidden lg:flex items-center flex-1 max-w-xl mx-4">
+                            <form onSubmit={handleSearch} className="relative w-full group">
+                                <div className={`relative flex items-center transition-all duration-300 ${isSearchFocused ? 'scale-[1.02]' : ''}`}>
+                                    <Search className={`absolute left-4 w-5 h-5 transition-colors ${isSearchFocused ? 'text-primary-500' : 'text-muted'}`} />
+                                    <input
+                                        type="text"
+                                        placeholder="Search medicines, health products..."
+                                        className="w-full pl-12 pr-4 py-2.5 rounded-2xl bg-gray-100/50 dark:bg-slate-800/50 border border-transparent focus:bg-white dark:focus:bg-slate-800 focus:border-primary-500/50 dark:focus:border-primary-500/50 focus:ring-4 focus:ring-primary-500/10 outline-none transition-all text-sm backdrop-blur-md"
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        onFocus={() => setIsSearchFocused(true)}
+                                        onBlur={() => setTimeout(() => setIsSearchFocused(false), 200)}
+                                    />
+                                </div>
+
+                                <AnimatePresence>
+                                    {isSearchFocused && (
+                                        <motion.div
+                                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                                            className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 overflow-hidden z-50 p-4"
+                                        >
+                                            <div className="flex items-center gap-2 mb-3 px-2">
+                                                <TrendingUp className="w-4 h-4 text-primary-500" />
+                                                <span className="text-xs font-bold uppercase tracking-wider text-muted">Trending Searches</span>
+                                            </div>
+                                            <div className="flex flex-wrap gap-2">
+                                                {trendingSearches.map((term) => (
+                                                    <button
+                                                        key={term}
+                                                        type="button"
+                                                        onClick={() => handleTrendingClick(term)}
+                                                        className="px-3 py-1.5 rounded-lg bg-surface dark:bg-slate-700/50 text-xs font-medium text-secondary-500 dark:text-gray-300 hover:bg-primary-500 hover:text-white transition-all"
+                                                    >
+                                                        {term}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </form>
+                        </div>
+
+                        {/* Desktop Navigation Links */}
+                        <div className="hidden xl:flex items-center gap-6">
                             {navLinks.map((link) => (
                                 <div key={link.href} className="relative group">
                                     {link.submenu ? (
                                         <>
                                             <button
-                                                className="nav-link flex items-center gap-1"
+                                                className="nav-link flex items-center gap-1 text-sm font-semibold whitespace-nowrap"
                                                 onClick={() => setOpenSubmenu(openSubmenu === link.href ? null : link.href)}
                                                 aria-expanded={openSubmenu === link.href}
                                                 aria-haspopup="true"
                                             >
                                                 {link.label}
-                                                <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
+                                                <ChevronDown className="w-3.5 h-3.5 transition-transform group-hover:rotate-180" />
                                             </button>
                                             <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                                                <div className="bg-white rounded-xl shadow-medium py-2 min-w-[200px]">
+                                                <div className="bg-white dark:bg-slate-800 rounded-xl shadow-medium py-2 min-w-[180px] border border-gray-100 dark:border-slate-700">
                                                     {link.submenu.map((sublink) => (
                                                         <Link
                                                             key={sublink.href}
                                                             href={sublink.href}
-                                                            className="block px-4 py-2 text-secondary-500 hover:bg-primary-50 hover:text-primary-500 transition-colors"
+                                                            className="block px-4 py-2 text-sm text-secondary-500 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-500 transition-colors"
                                                         >
                                                             {sublink.label}
                                                         </Link>
@@ -106,7 +191,7 @@ export default function Header() {
                                             </div>
                                         </>
                                     ) : (
-                                        <Link href={link.href} className="nav-link">
+                                        <Link href={link.href} className="nav-link text-sm font-semibold whitespace-nowrap">
                                             {link.label}
                                         </Link>
                                     )}
@@ -115,23 +200,38 @@ export default function Header() {
                         </div>
 
                         {/* Right side actions */}
-                        <div className="flex items-center gap-3 md:gap-4">
+                        <div className="flex items-center gap-2 md:gap-4 ml-auto">
+                            {/* Theme Toggle */}
+                            <div className="hidden md:block">
+                                <ThemeToggle />
+                            </div>
+
                             {/* Phone number - hidden on small screens */}
                             <a
                                 href="tel:+918610066503"
-                                className="hidden md:flex items-center gap-2 text-secondary-500 hover:text-primary-500 transition-colors"
+                                className="hidden lg:flex items-center gap-2 text-secondary-500 dark:text-gray-200 hover:text-primary-500 transition-colors"
                                 aria-label="Call us at +91 86100 66503"
                             >
-                                <div className="w-10 h-10 rounded-full bg-primary-50 flex items-center justify-center">
-                                    <Phone className="w-5 h-5 text-primary-500" />
+                                <div className="w-9 h-9 rounded-full bg-primary-50 dark:bg-slate-800 flex items-center justify-center flex-shrink-0">
+                                    <Phone className="w-4 h-4 text-primary-500" />
                                 </div>
-                                <span className="hidden xl:block font-medium">+91 86100 66503</span>
+                                <span className="hidden 2xl:block text-sm font-bold">+91 86100 66503</span>
                             </a>
 
-                            {/* Appointment Button */}
+                            {/* Cart Button */}
+                            <Link href="/cart" className="relative p-2 text-secondary-500 hover:text-primary-500 transition-colors" aria-label="Cart">
+                                <ShoppingCart className="w-6 h-6 md:w-5 md:h-5" />
+                                {itemCount > 0 && (
+                                    <span className="absolute -top-1 -right-1 flex items-center justify-center w-5 h-5 text-[10px] font-bold text-white bg-red-500 rounded-full border-2 border-white pointer-events-none">
+                                        {itemCount}
+                                    </span>
+                                )}
+                            </Link>
+
+                            {/* Order Button */}
                             <Link
-                                href="/order"
-                                className="btn-primary text-sm md:text-base"
+                                href="/medicines"
+                                className="btn-primary py-2 px-4 text-xs md:text-sm whitespace-nowrap"
                             >
                                 <span className="hidden sm:inline">Order</span> Medicines
                             </Link>
@@ -161,32 +261,48 @@ export default function Header() {
             >
                 <div className="flex flex-col h-full">
                     {/* Mobile Menu Header */}
-                    <div className="flex items-center justify-between p-4 border-b border-gray-100">
+                    <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-slate-800">
                         <Link
                             href="/"
                             className="flex items-center gap-2"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
-                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
-                                <span className="text-white font-bold text-lg">SA</span>
+                            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm">
+                                <img src="/logo-medical.png" alt="Logo" className="w-full h-full object-contain" />
                             </div>
                             <div>
                                 <span className="flex items-center gap-1.5 text-secondary-500 font-heading font-bold text-lg leading-tight">
                                     Sri Ayyanar
-                                    <Plus className="w-3.5 h-3.5 text-red-500 fill-red-500" />
                                 </span>
                                 <span className="block text-primary-500 text-xs font-medium -mt-0.5">
                                     Medical Store
                                 </span>
                             </div>
                         </Link>
-                        <button
-                            className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface transition-colors"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            aria-label="Close menu"
-                        >
-                            <X className="w-6 h-6 text-secondary-500" />
-                        </button>
+                        <div className="flex items-center gap-3">
+                            <ThemeToggle />
+                            <button
+                                className="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface dark:hover:bg-slate-800 transition-colors"
+                                onClick={() => setIsMobileMenuOpen(false)}
+                                aria-label="Close menu"
+                            >
+                                <X className="w-6 h-6 text-secondary-500 dark:text-white" />
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Mobile Search Bar */}
+                    <div className="px-4 py-3 border-b border-gray-100 dark:border-slate-800 bg-surface dark:bg-slate-900/50">
+                        <form onSubmit={handleSearch} className="relative">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
+                            <input
+                                type="text"
+                                placeholder="Search medicines..."
+                                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 focus:border-primary-500 transition-all outline-none text-sm"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                        </form>
                     </div>
 
                     {/* Mobile Menu Links */}
@@ -196,7 +312,7 @@ export default function Header() {
                                 {link.submenu ? (
                                     <>
                                         <button
-                                            className="w-full flex items-center justify-between px-6 py-3 text-lg font-medium text-secondary-500 hover:bg-primary-50 hover:text-primary-500 transition-colors"
+                                            className="w-full flex items-center justify-between px-6 py-3 text-lg font-medium text-secondary-500 dark:text-gray-200 hover:bg-primary-50 dark:hover:bg-slate-800 hover:text-primary-500 transition-colors"
                                             onClick={() => setOpenSubmenu(openSubmenu === link.href ? null : link.href)}
                                             aria-expanded={openSubmenu === link.href}
                                         >
@@ -204,12 +320,12 @@ export default function Header() {
                                             <ChevronDown className={`w-5 h-5 transition-transform ${openSubmenu === link.href ? 'rotate-180' : ''}`} />
                                         </button>
                                         {openSubmenu === link.href && (
-                                            <div className="bg-surface">
+                                            <div className="bg-surface dark:bg-slate-800/50">
                                                 {link.submenu.map((sublink) => (
                                                     <Link
                                                         key={sublink.href}
                                                         href={sublink.href}
-                                                        className="block px-8 py-3 text-secondary-500 hover:text-primary-500 transition-colors"
+                                                        className="block px-10 py-3 text-secondary-500 dark:text-gray-400 hover:text-primary-500 transition-colors"
                                                         onClick={() => setIsMobileMenuOpen(false)}
                                                     >
                                                         {sublink.label}
@@ -221,7 +337,7 @@ export default function Header() {
                                 ) : (
                                     <Link
                                         href={link.href}
-                                        className="block px-6 py-3 text-lg font-medium text-secondary-500 hover:bg-primary-50 hover:text-primary-500 transition-colors"
+                                        className="block px-6 py-3 text-lg font-medium text-secondary-500 dark:text-gray-200 hover:bg-primary-50 dark:hover:bg-slate-800 hover:text-primary-500 transition-colors"
                                         onClick={() => setIsMobileMenuOpen(false)}
                                     >
                                         {link.label}
@@ -232,16 +348,16 @@ export default function Header() {
                     </nav>
 
                     {/* Mobile Menu Footer */}
-                    <div className="p-4 border-t border-gray-100 pb-safe">
+                    <div className="p-4 border-t border-gray-100 dark:border-slate-800 pb-safe">
                         <a
                             href="tel:+918610066503"
-                            className="flex items-center justify-center gap-2 w-full py-3 mb-3 rounded-xl bg-surface text-secondary-500 font-medium"
+                            className="flex items-center justify-center gap-2 w-full py-3 mb-3 rounded-xl bg-surface dark:bg-slate-800 text-secondary-500 dark:text-gray-300 font-medium"
                         >
                             <Phone className="w-5 h-5 text-primary-500" />
                             +91 86100 66503
                         </a>
                         <Link
-                            href="/order"
+                            href="/medicines"
                             className="btn-primary w-full justify-center"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >

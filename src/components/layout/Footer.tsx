@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import {
     Phone,
     Mail,
@@ -40,27 +41,32 @@ export default function Footer() {
     const currentYear = new Date().getFullYear()
 
     return (
-        <footer className="bg-secondary-500 text-white" role="contentinfo">
+        <footer className="bg-secondary-500 dark:bg-slate-950 text-white transition-colors duration-500" role="contentinfo">
             {/* Main Footer */}
             <div className="container-custom py-12 md:py-16 lg:py-20">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
                     {/* Company Info */}
                     <div className="sm:col-span-2 lg:col-span-1">
                         <Link href="/" className="inline-flex items-center gap-2 mb-6">
-                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
-                                <span className="text-white font-bold text-xl md:text-2xl">SA</span>
+                            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm overflow-hidden relative">
+                                <Image 
+                                    src="/logo-medical.png" 
+                                    alt="Sri Ayyanar Logo" 
+                                    width={48} 
+                                    height={48} 
+                                    className="object-contain"
+                                />
                             </div>
                             <div>
                                 <span className="flex items-center gap-1.5 text-white font-heading font-bold text-xl md:text-2xl leading-tight">
                                     Sri Ayyanar
-                                    <Plus className="w-4 h-4 text-primary-400 fill-primary-400" />
                                 </span>
                                 <span className="block text-primary-400 text-sm font-medium -mt-1">
                                     Medical Store
                                 </span>
                             </div>
                         </Link>
-                        <p className="text-gray-400 mb-8 max-w-xs">
+                        <p className="text-gray-400 dark:text-gray-500 mb-8 max-w-xs transition-colors">
                             Your trusted neighborhood medical store since 2015. Providing quality medicines and healthcare essentials with professional care.
                         </p>
                         <div className="flex items-center gap-3">
@@ -179,7 +185,7 @@ export default function Footer() {
             <div className="border-t border-white/10">
                 <div className="container-custom py-6">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                        <p className="text-gray-400 text-sm text-center md:text-left">
+                        <p className="text-gray-400 dark:text-gray-500 text-sm text-center md:text-left transition-colors">
                             © {currentYear} Sri Ayyanar Medical Store. All rights reserved.
                         </p>
                         <p className="text-gray-400 text-sm flex items-center gap-1">

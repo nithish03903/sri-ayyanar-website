@@ -70,7 +70,7 @@ export default function Blog() {
     }
 
     return (
-        <section ref={sectionRef} className="section" id="blog">
+        <section ref={sectionRef} className="section bg-white dark:bg-slate-900 transition-colors duration-300" id="blog">
             <div className="container-custom">
                 {/* Section header */}
                 <div className={`text-center max-w-2xl mx-auto mb-12 md:mb-16 transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
@@ -108,21 +108,21 @@ export default function Blog() {
                                         </span>
                                     </div>
                                 </div>
-                                <div className="p-5 md:p-6">
+                                <div className="p-5 md:p-6 bg-white dark:bg-slate-800 transition-colors">
                                     <div className="flex items-center gap-4 text-body-sm text-muted mb-3">
-                                        <span className="flex items-center gap-1.5">
+                                        <span className="flex items-center gap-1.5 transition-colors">
                                             <User className="w-4 h-4" />
                                             {post.author}
                                         </span>
-                                        <span className="flex items-center gap-1.5">
+                                        <span className="flex items-center gap-1.5 transition-colors">
                                             <Calendar className="w-4 h-4" />
                                             {formatDate(post.date)}
                                         </span>
                                     </div>
-                                    <h3 className="text-title font-heading font-semibold text-secondary-500 mb-2 line-clamp-2 group-hover:text-primary-500 transition-colors">
+                                    <h3 className="text-title font-heading font-semibold text-secondary-500 dark:text-white mb-2 line-clamp-2 group-hover:text-primary-500 transition-colors">
                                         {post.title}
                                     </h3>
-                                    <p className="text-body-sm text-muted line-clamp-2 mb-4">
+                                    <p className="text-body-sm text-muted dark:text-gray-400 line-clamp-2 mb-4 transition-colors">
                                         {post.excerpt}
                                     </p>
                                     <span className="inline-flex items-center gap-2 text-primary-500 font-medium group-hover:gap-3 transition-all">
@@ -137,7 +137,7 @@ export default function Blog() {
 
                 {/* View all button */}
                 <div className={`text-center mt-10 transition-all duration-700 delay-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-                    <Link href="/blog" className="btn-outline">
+                    <Link href="/blog" className="btn-outline dark:border-primary-400 dark:text-primary-400 dark:hover:bg-primary-500 dark:hover:text-white transition-all">
                         View All Articles
                     </Link>
                 </div>
