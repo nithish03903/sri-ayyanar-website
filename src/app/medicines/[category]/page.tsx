@@ -1,7 +1,9 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import { Suspense } from 'react'
 import MedicineList from '@/components/sections/MedicineList'
+import { MedicineRowSkeleton } from '@/components/ui/SkeletonLoader'
 
 interface CategoryPageProps {
     params: {
@@ -68,7 +70,15 @@ export default function CategoryPage({ params }: CategoryPageProps) {
                 </div>
 
                 {/* Medicine List Filtered by Category */}
-                <MedicineList initialCategory={actualCategory} />
+                <Suspense fallback={
+                    <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-soft p-6">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                            <MedicineRowSkeleton key={i} />
+                        ))}
+                    </div>
+                }>
+                    <MedicineList initialCategory={actualCategory} />
+                </Suspense>
             </div>
         </main>
     )

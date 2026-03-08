@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Poppins } from 'next/font/google'
 import './globals.css'
+import { Suspense } from 'react'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import PageTransition from '@/components/layout/PageTransition'
@@ -39,11 +40,12 @@ export const metadata: Metadata = {
         index: true,
         follow: true,
     },
-    viewport: {
-        width: 'device-width',
-        initialScale: 1,
-        maximumScale: 5,
-    },
+}
+
+export const viewport = {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 5,
 }
 
 import { CartProvider } from '@/context/CartContext'
@@ -113,7 +115,9 @@ export default function RootLayout({
                         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary-500 focus:text-white focus:rounded-lg">
                             Skip to main content
                         </a>
-                        <Header />
+                        <Suspense fallback={<div className="h-20" />}>
+                            <Header />
+                        </Suspense>
                         <main id="main-content">
                             <PageTransition>
                                 {children}

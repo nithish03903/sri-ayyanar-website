@@ -15,6 +15,8 @@ import {
 } from 'lucide-react'
 import QuickOrder from '@/components/sections/QuickOrder'
 import MedicineList from '@/components/sections/MedicineList'
+import { Suspense } from 'react'
+import { MedicineRowSkeleton } from '@/components/ui/SkeletonLoader'
 
 export const metadata: Metadata = {
     title: 'Our Medicines & Services | Sri Ayyanar Medical Store',
@@ -157,7 +159,15 @@ export default function MedicinesPage() {
                             Browse through our extensive collection of medicines. Use the search and filter tools to find exactly what you need.
                         </p>
                     </div>
-                    <MedicineList />
+                    <Suspense fallback={
+                        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-soft p-6">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                                <MedicineRowSkeleton key={i} />
+                            ))}
+                        </div>
+                    }>
+                        <MedicineList />
+                    </Suspense>
                 </div>
             </section>
 
