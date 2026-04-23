@@ -1,11 +1,19 @@
 'use client'
 
 import { useCart } from '@/context/CartContext'
+import { useAuth } from '@/context/AuthContext'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Minus, Plus, Trash2, ArrowRight, ShoppingBag } from 'lucide-react'
 
 export default function CartPage() {
     const { cartItems, updateQuantity, removeFromCart, cartTotal } = useCart()
+    const { isLoggedIn, openLoginModal } = useAuth()
+    const router = useRouter()
+
+    const discount = cartTotal >= 500 ? cartTotal * 0.2 : 0
+    const finalTotal = cartTotal - discount
+    const amountNeededForDiscount = 500 - cartTotal
 
     if (cartItems.length === 0) {
         return (
@@ -71,27 +79,50 @@ export default function CartPage() {
                     <div className="lg:col-span-1">
                         <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-soft dark:shadow-none border border-gray-100 dark:border-slate-800 sticky top-28 transition-colors">
                             <h2 className="text-xl font-bold text-secondary-500 dark:text-white mb-6 transition-colors">Order Summary</h2>
+                            
+                            {/* Discount Message */}
+                            <div className={`mb-6 p-4 rounded-xl text-sm font-medium border ${cartTotal >= 500 ? 'bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-900/30' : 'bg-primary-50 text-primary-700 border-primary-200 dark:bg-primary-900/20 dark:text-primary-400 dark:border-primary-900/30'}`}>
+                                {cartTotal >= 500 
+                                    ? "🎉 You've unlocked 20% OFF on orders above ₹500!" 
+                                    : `Add ₹${amountNeededForDiscount.toFixed(0)} more to unlock 20% OFF!`}
+                            </div>
+
                             <div className="space-y-4 mb-6">
                                 <div className="flex justify-between text-muted dark:text-gray-400 transition-colors">
-                                    <span>Subtotal</span>
+                                    <span>Medicines MRP Total</span>
                                     <span>₹{cartTotal}</span>
                                 </div>
+                                {discount > 0 && (
+                                    <div className="flex justify-between text-green-600 dark:text-green-400 font-medium transition-colors">
+                                        <span>Discount (20%)</span>
+                                        <span>-₹{discount.toFixed(0)}</span>
+                                    </div>
+                                )}
                                 <div className="flex justify-between text-muted dark:text-gray-400 transition-colors">
                                     <span>Delivery Fee</span>
-                                    <span className="text-green-500 dark:text-green-400 font-medium transition-colors">Free</span>
+                                    <span className="text-xs mt-0.5 text-right">(Calculated at checkout)</span>
                                 </div>
                                 <div className="pt-4 border-t border-gray-100 dark:border-slate-800 transition-colors">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-lg font-bold text-secondary-500 dark:text-white transition-colors">Grand Total</span>
-                                        <span className="text-2xl font-bold text-primary-600 dark:text-primary-400 transition-colors">₹{cartTotal}</span>
+                                        <span className="text-lg font-bold text-secondary-500 dark:text-white transition-colors">Total</span>
+                                        <span className="text-2xl font-bold text-primary-600 dark:text-primary-400 transition-colors">₹{finalTotal.toFixed(0)}</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <Link href="/checkout" className="btn-primary w-full justify-center py-4 text-lg group mt-6">
+                            <button 
+                                onClick={() => {
+                                    if (isLoggedIn) {
+                                        router.push('/checkout')
+                                    } else {
+                                        openLoginModal()
+                                    }
+                                }}
+                                className="btn-primary w-full justify-center py-4 text-lg group mt-6"
+                            >
                                 Proceed to Checkout
                                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                            </Link>
+                            </button>
                         </div>
                     </div>
                 </div>

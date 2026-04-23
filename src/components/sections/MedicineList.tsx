@@ -5,6 +5,7 @@ import { Search, Filter, ShoppingCart, Info, CheckCircle2, AlertCircle, XCircle 
 import { useSearchParams, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCart } from '@/context/CartContext'
+import { useAuth } from '@/context/AuthContext'
 import { MedicineRowSkeleton } from '@/components/ui/SkeletonLoader'
 
 // Define the medicine interface
@@ -73,6 +74,7 @@ export default function MedicineList({ initialCategory }: MedicineListProps) {
     const [prescriptionModal, setPrescriptionModal] = useState<{ isOpen: boolean; medicine: Medicine | null }>({ isOpen: false, medicine: null })
     const [uploadedFile, setUploadedFile] = useState<File | null>(null)
     const { addToCart, cartItems } = useCart()
+    const { isLoggedIn, openLoginModal } = useAuth()
 
     // Sync state with URL if it changes (e.g., from header search)
     useEffect(() => {
@@ -217,6 +219,10 @@ export default function MedicineList({ initialCategory }: MedicineListProps) {
                                                     whileTap={{ scale: 0.95 }}
                                                     onClick={() => {
                                                         if (!med.inStock) return
+                                                        if (!isLoggedIn) {
+                                                            openLoginModal()
+                                                            return
+                                                        }
                                                         if (med.requiresPrescription) {
                                                             setPrescriptionModal({ isOpen: true, medicine: med })
                                                         } else {

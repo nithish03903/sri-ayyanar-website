@@ -50,6 +50,7 @@ export const viewport = {
 
 import { CartProvider } from '@/context/CartContext'
 import { Providers } from '@/components/Providers'
+import { AuthProvider } from '@/context/AuthContext'
 
 export default function RootLayout({
     children,
@@ -61,6 +62,7 @@ export default function RootLayout({
             <body className="font-sans antialiased text-secondary-500 dark:text-gray-100 bg-background dark:bg-slate-950 transition-colors duration-300">
                 <Providers>
                     <CartProvider>
+                        <AuthProvider>
                         <script
                             type="application/ld+json"
                             dangerouslySetInnerHTML={{
@@ -124,6 +126,7 @@ export default function RootLayout({
                             </PageTransition>
                         </main>
                         <Footer />
+                        </AuthProvider>
                     </CartProvider>
                 </Providers>
             </body>

@@ -1,13 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Menu, X, Phone, ChevronDown, Plus, ShoppingCart, Search, TrendingUp } from 'lucide-react'
+import { Menu, X, Phone, ChevronDown, Plus, ShoppingCart, Search, TrendingUp, User, LogOut, Package } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCart } from '@/context/CartContext'
 import ThemeToggle from '@/components/ui/ThemeToggle'
+import { useAuth } from '@/context/AuthContext'
 
 const navLinks = [
     { href: '/', label: 'Home' },
@@ -92,26 +93,25 @@ export default function Header() {
                         {/* Logo */}
                         <Link
                             href="/"
-                            className="flex-shrink-0 flex items-center gap-2 group"
+                            className="flex-shrink-0 flex items-center gap-3 group"
                             aria-label="Sri Ayyanar Medical Store - Home"
                         >
-                            <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl bg-white dark:bg-slate-200 flex items-center justify-center shadow-md group-hover:shadow-glow transition-shadow duration-300 overflow-hidden p-1 relative">
+                            <div className="relative w-12 h-12 md:w-14 md:h-14 transition-transform duration-300 group-hover:scale-105">
                                 <Image 
                                     src="/logo-medical.png" 
                                     alt="Sri Ayyanar Logo" 
-                                    width={48} 
-                                    height={48} 
-                                    className="object-contain"
+                                    fill
+                                    className="object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all duration-300"
                                     priority
                                 />
                             </div>
                             <div className="hidden sm:block">
-                                <span className="flex items-center gap-1.5 text-secondary-500 dark:text-white font-heading font-bold text-lg md:text-xl leading-tight">
+                                <div className="text-xl md:text-2xl font-heading font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-secondary-500">
                                     Sri Ayyanar
-                                </span>
-                                <span className="block text-primary-500 text-xs md:text-sm font-medium -mt-0.5">
+                                </div>
+                                <div className="text-[10px] md:text-xs font-semibold text-muted tracking-widest uppercase">
                                     Medical Store
-                                </span>
+                                </div>
                             </div>
                         </Link>
 
@@ -228,6 +228,9 @@ export default function Header() {
                                 )}
                             </Link>
 
+                            {/* Auth Button */}
+                            <AuthButton />
+
                             {/* Order Button */}
                             <Link
                                 href="/medicines"
@@ -264,19 +267,24 @@ export default function Header() {
                     <div className="flex items-center justify-between p-4 border-b border-gray-100 dark:border-slate-800">
                         <Link
                             href="/"
-                            className="flex items-center gap-2"
+                            className="flex items-center gap-3"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >
-                            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center overflow-hidden p-1 shadow-sm">
-                                <img src="/logo-medical.png" alt="Logo" className="w-full h-full object-contain" />
+                            <div className="relative w-12 h-12">
+                                <Image 
+                                    src="/logo-medical.png" 
+                                    alt="Logo" 
+                                    fill
+                                    className="object-contain" 
+                                />
                             </div>
                             <div>
-                                <span className="flex items-center gap-1.5 text-secondary-500 font-heading font-bold text-lg leading-tight">
+                                <div className="text-lg font-heading font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-secondary-500">
                                     Sri Ayyanar
-                                </span>
-                                <span className="block text-primary-500 text-xs font-medium -mt-0.5">
+                                </div>
+                                <div className="text-[10px] font-semibold text-muted tracking-widest uppercase">
                                     Medical Store
-                                </span>
+                                </div>
                             </div>
                         </Link>
                         <div className="flex items-center gap-3">
@@ -376,5 +384,90 @@ export default function Header() {
                 />
             )}
         </>
+    )
+}
+
+// ─── Auth Button Component ───────────────────────────────────────────────────
+function AuthButton() {
+    const { isLoggedIn, user, logout, openLoginModal } = useAuth()
+    const [open, setOpen] = useState(false)
+    const ref = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        function handleClick(e: MouseEvent) {
+            if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+        }
+        document.addEventListener('mousedown', handleClick)
+        return () => document.removeEventListener('mousedown', handleClick)
+    }, [])
+
+    if (!isLoggedIn) {
+        return (
+            <button
+                id="header-login-btn"
+                onClick={openLoginModal}
+                className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-secondary-500 dark:text-gray-200 hover:text-primary-500 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all"
+            >
+                <User className="w-4 h-4" />
+                Login
+            </button>
+        )
+    }
+
+    const initials = user?.name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() ?? 'U'
+
+    return (
+        <div ref={ref} className="relative hidden sm:block">
+            <button
+                id="header-user-btn"
+                onClick={() => setOpen(v => !v)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-surface dark:hover:bg-slate-800 transition-all"
+                aria-expanded={open}
+                aria-label="User menu"
+            >
+                <div className="w-7 h-7 rounded-full bg-primary-500 text-white flex items-center justify-center text-xs font-bold">
+                    {initials}
+                </div>
+                <span className="hidden xl:block text-sm font-medium text-secondary-500 dark:text-gray-200 max-w-[100px] truncate">
+                    {user?.name?.split(' ')[0]}
+                </span>
+                <ChevronDown className={`w-3.5 h-3.5 text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                        transition={{ duration: 0.15 }}
+                        className="absolute right-0 top-full mt-2 w-52 bg-white dark:bg-slate-800 rounded-2xl shadow-medium border border-gray-100 dark:border-slate-700 overflow-hidden z-50"
+                    >
+                        <div className="px-4 py-3 border-b border-gray-100 dark:border-slate-700">
+                            <p className="font-semibold text-sm text-secondary-500 dark:text-white truncate">{user?.name}</p>
+                            <p className="text-xs text-muted dark:text-gray-400 truncate mt-0.5">{user?.email}</p>
+                        </div>
+                        <div className="p-1.5">
+                            <Link
+                                href="/medicines"
+                                onClick={() => setOpen(false)}
+                                className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-secondary-500 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-500 transition-colors"
+                            >
+                                <Package className="w-4 h-4" />
+                                Browse Medicines
+                            </Link>
+                            <button
+                                id="header-logout-btn"
+                                onClick={() => { logout(); setOpen(false) }}
+                                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                            >
+                                <LogOut className="w-4 h-4" />
+                                Logout
+                            </button>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
     )
 }

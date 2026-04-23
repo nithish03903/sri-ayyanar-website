@@ -47,23 +47,22 @@ export default function Footer() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
                     {/* Company Info */}
                     <div className="sm:col-span-2 lg:col-span-1">
-                        <Link href="/" className="inline-flex items-center gap-2 mb-6">
-                            <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center p-1 shadow-sm overflow-hidden relative">
+                        <Link href="/" className="inline-flex items-center gap-4 group mb-6">
+                            <div className="relative w-14 h-14 md:w-16 md:h-16 transition-transform duration-300 group-hover:scale-105">
                                 <Image 
                                     src="/logo-medical.png" 
                                     alt="Sri Ayyanar Logo" 
-                                    width={48} 
-                                    height={48} 
+                                    fill
                                     className="object-contain"
                                 />
                             </div>
                             <div>
-                                <span className="flex items-center gap-1.5 text-white font-heading font-bold text-xl md:text-2xl leading-tight">
+                                <div className="text-2xl font-heading font-bold text-white mb-1 group-hover:text-primary-400 transition-colors">
                                     Sri Ayyanar
-                                </span>
-                                <span className="block text-primary-400 text-sm font-medium -mt-1">
+                                </div>
+                                <div className="text-xs font-semibold text-gray-400 tracking-widest uppercase">
                                     Medical Store
-                                </span>
+                                </div>
                             </div>
                         </Link>
                         <p className="text-gray-400 dark:text-gray-500 mb-8 max-w-xs transition-colors">
